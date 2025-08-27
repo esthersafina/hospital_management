@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="max-w-sm mx-auto mt-12 p-6 border rounded shadow">
+  <h2 class="text-xl mb-4 font-bold">Login</h2>
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="text-red-600 mb-4">
+        {% for error in form.non_field_errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="mb-4">
+      <label for="{{ form.username.id_for_label }}" class="block font-medium mb-1">Username</label>
+      {{ form.username|add_class:"w-full border rounded px-3 py-2" }}
+      {% for error in form.username.errors %}
+        <p class="text-red-600 text-sm">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    <div class="mb-4">
+      <label for="{{ form.password.id_for_label }}" class="block font-medium mb-1">Password</label>
+      {{ form.password|add_class:"w-full border rounded px-3 py-2" }}
+      {% for error in form.password.errors %}
+        <p class="text-red-600 text-sm">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full">
+      Log In
+    </button>
+  </form>
+</div>
+{% endblock %}

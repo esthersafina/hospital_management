@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Patients{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-4">
+  <h1 class="text-2xl font-bold">Patients</h1>
+  <a href="{% url 'add_patient' %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Register Patient</a>
+</div>
+
+<table class="min-w-full bg-white shadow rounded">
+  <thead>
+    <tr>
+      <th class="py-2 px-4 border-b">Name</th>
+      <th class="py-2 px-4 border-b">Symptoms</th>
+      <th class="py-2 px-4 border-b">Assigned Doctor</th>
+      <th class="py-2 px-4 border-b">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for patient in patients %}
+    <tr class="hover:bg-gray-50">
+      <td class="py-2 px-4 border-b">{{ patient.user.first_name }} {{ patient.user.last_name }}</td>
+      <td class="py-2 px-4 border-b">{{ patient.symptoms }}</td>
+      <td class="py-2 px-4 border-b">
+        {% if patient.assigned_doctor %}
+          {{ patient.assigned_doctor.user.first_name }} {{ patient.assigned_doctor.user.last_name }}
+        {% else %}
+          Not assigned
+        {% endif %}
+      </td>
+      <td class="py-2 px-4 border-b space-x-2">
+        <a href="{% url 'edit_patient' patient.pk %}" class="text-blue-600 hover:underline">Edit</a>
+        <a href="{% url 'delete_patient' patient.pk %}" class="text-red-600 hover:underline">Delete</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4" class="py-4 text-center">No patients found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

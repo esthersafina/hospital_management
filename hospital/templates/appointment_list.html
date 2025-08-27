@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<div class="flex justify-between items-center mb-4">
+  <h1 class="text-2xl font-bold">Appointments</h1>
+  <a href="{% url 'book_appointment' %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Book Appointment</a>
+</div>
+<table class="min-w-full bg-white shadow rounded">
+  <thead>
+    <tr>
+      <th class="py-2 px-4 border-b">Patient</th>
+      <th class="py-2 px-4 border-b">Doctor</th>
+      <th class="py-2 px-4 border-b">Date</th>
+      <th class="py-2 px-4 border-b">Status</th>
+      <th class="py-2 px-4 border-b">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for appointment in appointments %}
+    <tr class="hover:bg-gray-50">
+      <td class="py-2 px-4 border-b">{{ appointment.patient }}</td>
+      <td class="py-2 px-4 border-b">{{ appointment.doctor }}</td>
+      <td class="py-2 px-4 border-b">{{ appointment.date }}</td>
+      <td class="py-2 px-4 border-b">{{ appointment.status }}</td>
+      <td class="py-2 px-4 border-b space-x-2">
+        <a href="{% url 'edit_appointment' appointment.pk %}" class="text-blue-600 hover:underline">Edit</a>
+        <a href="{% url 'delete_appointment' appointment.pk %}" class="text-red-600 hover:underline">Delete</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="py-4 text-center">No appointments found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

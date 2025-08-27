@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block title %}
+  {% if uform.instance.pk %} Edit Patient {% else %} Add Patient {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-6 rounded shadow">
+  <h2 class="text-xl font-bold mb-6">
+    {% if uform.instance.pk %} Edit Patient {% else %} Add Patient {% endif %}
+  </h2>
+  <form method="post" class="space-y-6">
+    {% csrf_token %}
+
+    <!-- User info -->
+    <fieldset>
+      <legend class="text-lg font-semibold mb-4">User Information</legend>
+      <div class="mb-4">
+        <label>Username</label>
+        {{ uform.username|add_class:"w-full border px-4 py-2 rounded" }}
+      </div>
+      <div class="mb-4">
+        <label>Password</label>
+        {{ uform.password|add_class:"w-full border px-4 py-2 rounded" }}
+      </div>
+      <div class="mb-4">
+        <label>First Name</label>
+        {{ uform.first_name|add_class:"w-full border px-4 py-2 rounded" }}
+      </div>
+      <div class="mb-4">
+        <label>Last Name</label>
+        {{ uform.last_name|add_class:"w-full border px-4 py-2 rounded" }}
+      </div>
+      <div class="mb-4">
+        <label>Email</label>
+        {{ uform.email|add_class:"w-full border px-4 py-2 rounded" }}
+      </div>
+    </fieldset>
+
+    <!-- Patient details -->
+    <fieldset>
+      <legend class="text-lg font-semibold mb-4">Patient Details</legend>
+      <div class="mb-4">
+        <label>Symptoms</label>
+        {{ pform.symptoms|add_class:"w-full border px-4 py-2 rounded" }}
+      </div>
+      <div class="mb-4">
+        <label>Phone</label>
+        {{ pform.phone|add_class:"w-full border px-4 py-2 rounded" }}
+      </div>
+      <div class="mb-4">
+        <label>Assigned Doctor</label>
+        {{ pform.assigned_doctor|add_class:"w-full border px-4 py-2 rounded" }}
+      </div>
+    </fieldset>
+
+    <div class="flex space-x-4">
+      <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Save</button>
+      <a href="{% url 'view_patients' %}" class="text-gray-600 hover:underline">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

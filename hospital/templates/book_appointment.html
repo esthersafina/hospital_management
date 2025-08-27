@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ form.instance.pk|yesno:"Edit Appointment,Book Appointment" }}{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-6 rounded shadow">
+  <h2 class="text-xl font-bold mb-4">{{ form.instance.pk|yesno:"Edit Appointment,Book Appointment" }}</h2>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Save</button>
+    <a href="{% url 'view_appointments' %}" class="ml-4 text-gray-600 hover:underline">Cancel</a>
+  </form>
+</div>
+{% endblock %}
